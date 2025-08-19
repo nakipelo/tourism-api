@@ -2,20 +2,24 @@
 
 namespace Nakipelo\TourismApi\Services;
 
-use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Http;
 use JMS\Serializer\SerializerInterface;
-use Nakipelo\TourismApi\DTOs\HotelShowcaseDTO;
-use Nakipelo\TourismApi\DTOs\HotelDTO;
-use Nakipelo\TourismApi\DTOs\ReferenceDataDTO;
+use Nakipelo\TourismApi\DTO\Hotel;
+use Nakipelo\TourismApi\DTO\HotelShowcase;
 
 class TourismApiService
 {
     protected string $baseUrl;
+
     protected array $config;
+
     protected int $timeout;
+
     protected int $retryAttempts;
+
     protected string $userAgent;
+
     protected SerializerInterface $serializer;
 
     public function __construct(SerializerInterface $serializer)
@@ -31,20 +35,22 @@ class TourismApiService
     /**
      * Get hotels showcase from the API
      */
-    public function getHotelsShowcase(array $params = []): HotelShowcaseDTO
+    public function getHotelsShowcase(array $params = []): HotelShowcase
     {
         $response = $this->makeRequest('hotels_showcase', $params);
-        return $this->deserializeResponse($response, HotelShowcaseDTO::class);
+
+        return $this->deserializeResponse($response, HotelShowcase::class);
     }
 
     /**
      * Get hotel main info by ID
      */
-    public function getHotelMain(string $hotelId): HotelDTO
+    public function getHotelMain(string $hotelId): Hotel
     {
         $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_main']);
         $response = $this->makeDirectRequest($endpoint);
-        return $this->deserializeResponse($response, HotelDTO::class);
+
+        return $this->deserializeResponse($response, Hotel::class);
     }
 
     /**
@@ -54,6 +60,7 @@ class TourismApiService
     {
         $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_additional_info']);
         $response = $this->makeDirectRequest($endpoint);
+
         return $this->parseResponse($response);
     }
 
@@ -64,6 +71,7 @@ class TourismApiService
     {
         $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_drawer']);
         $response = $this->makeDirectRequest($endpoint);
+
         return $this->parseResponse($response);
     }
 
@@ -76,7 +84,7 @@ class TourismApiService
         if ($response->successful()) {
             return $response->json();
         }
-        throw new \RuntimeException('API request failed: ' . $response->body());
+        throw new \RuntimeException('API request failed: '.$response->body());
     }
 
     /**
@@ -88,7 +96,7 @@ class TourismApiService
         if ($response->successful()) {
             return $response->json();
         }
-        throw new \RuntimeException('API request failed: ' . $response->body());
+        throw new \RuntimeException('API request failed: '.$response->body());
     }
 
     /**
@@ -100,7 +108,7 @@ class TourismApiService
         if ($response->successful()) {
             return $response->json();
         }
-        throw new \RuntimeException('API request failed: ' . $response->body());
+        throw new \RuntimeException('API request failed: '.$response->body());
     }
 
     /**
@@ -112,7 +120,7 @@ class TourismApiService
         if ($response->successful()) {
             return $response->json();
         }
-        throw new \RuntimeException('API request failed: ' . $response->body());
+        throw new \RuntimeException('API request failed: '.$response->body());
     }
 
     /**
@@ -124,7 +132,7 @@ class TourismApiService
         if ($response->successful()) {
             return $response->json();
         }
-        throw new \RuntimeException('API request failed: ' . $response->body());
+        throw new \RuntimeException('API request failed: '.$response->body());
     }
 
     /**
@@ -132,8 +140,8 @@ class TourismApiService
      */
     protected function makeRequest(string $endpoint, array $params = []): Response
     {
-        $url = $this->baseUrl . $this->config['endpoints'][$endpoint];
-        
+        $url = $this->baseUrl.$this->config['endpoints'][$endpoint];
+
         $response = Http::timeout($this->timeout)
             ->withHeaders([
                 'User-Agent' => $this->userAgent,
@@ -150,8 +158,8 @@ class TourismApiService
      */
     protected function makeDirectRequest(string $endpoint): Response
     {
-        $url = $this->baseUrl . $endpoint;
-        
+        $url = $this->baseUrl.$endpoint;
+
         $response = Http::timeout($this->timeout)
             ->withHeaders([
                 'User-Agent' => $this->userAgent,
@@ -170,6 +178,7 @@ class TourismApiService
     {
         if ($response->successful()) {
             $data = $response->body();
+
             return $this->serializer->deserialize(
                 $data,
                 $dtoClass,
@@ -177,7 +186,7 @@ class TourismApiService
             );
         }
 
-        throw new \RuntimeException('API request failed: ' . $response->body());
+        throw new \RuntimeException('API request failed: '.$response->body());
     }
 
     /**
@@ -199,6 +208,4 @@ class TourismApiService
             'status_code' => $response->status(),
         ];
     }
-
-
 }

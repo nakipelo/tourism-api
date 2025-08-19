@@ -2,20 +2,20 @@
 
 namespace Nakipelo\TourismApi\Tests\Unit;
 
+use Nakipelo\TourismApi\DTO\Hotel;
+use Nakipelo\TourismApi\DTO\HotelShowcase;
+use Nakipelo\TourismApi\DTO\ReferenceData;
 use Nakipelo\TourismApi\Tests\TestCase;
-use Nakipelo\TourismApi\DTOs\HotelShowcaseDTO;
-use Nakipelo\TourismApi\DTOs\HotelDTO;
-use Nakipelo\TourismApi\DTOs\ReferenceDataDTO;
 
 class DTOsTest extends TestCase
 {
     public function test_hotel_showcase_dto_structure()
     {
-        $dto = new HotelShowcaseDTO();
-        
+        $dto = new HotelShowcase;
+
         $this->assertIsArray($dto->data);
         $this->assertIsInt($dto->total);
-        
+
         // Проверяем значения по умолчанию
         $this->assertEquals(0, $dto->total);
         $this->assertEmpty($dto->data);
@@ -23,15 +23,15 @@ class DTOsTest extends TestCase
 
     public function test_hotel_dto_structure()
     {
-        $dto = new HotelDTO();
-        
+        $dto = new Hotel;
+
         $this->assertIsString($dto->id);
         $this->assertIsArray($dto->addressList);
-        
+
         // Проверяем значения по умолчанию
         $this->assertEquals('', $dto->id);
         $this->assertEmpty($dto->addressList);
-        
+
         // Проверяем nullable поля
         $this->assertNull($dto->status);
         $this->assertNull($dto->region);
@@ -53,11 +53,11 @@ class DTOsTest extends TestCase
 
     public function test_reference_data_dto_structure()
     {
-        $dto = new ReferenceDataDTO();
-        
+        $dto = new ReferenceData;
+
         $this->assertIsArray($dto->data);
         $this->assertIsBool($dto->success);
-        
+
         // Проверяем значения по умолчанию
         $this->assertEmpty($dto->data);
         $this->assertFalse($dto->success);
@@ -66,11 +66,11 @@ class DTOsTest extends TestCase
 
     public function test_reference_item_dto_structure()
     {
-        $dto = new \Nakipelo\TourismApi\DTOs\ReferenceItemDTO();
-        
+        $dto = new \Nakipelo\TourismApi\DTO\ReferenceItem;
+
         $this->assertIsString($dto->id);
         $this->assertIsString($dto->name);
-        
+
         // Проверяем значения по умолчанию
         $this->assertNull($dto->code);
         $this->assertEquals('', $dto->id);

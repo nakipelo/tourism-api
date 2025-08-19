@@ -1,18 +1,14 @@
 <?php
 
-namespace Nakipelo\TourismApi\DTOs;
+namespace Nakipelo\TourismApi\DTO;
 
 use JMS\Serializer\Annotation as Serializer;
 
-class ReferenceItemDTO
+class Address
 {
     #[Serializer\Type('string')]
-    #[Serializer\SerializedName('code')]
-    public ?string $code = null;
-
-    #[Serializer\Type('string')]
     #[Serializer\SerializedName('id')]
-    public string $id = '';
+    public ?string $id = null;
 
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('name')]

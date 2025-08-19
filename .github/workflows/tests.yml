@@ -12,10 +12,9 @@ jobs:
 
     strategy:
       matrix:
-        php: [8.2, 8.3]
-        laravel: [12.*]
+        php: [8.3]
 
-    name: P${{ matrix.php }} - L${{ matrix.laravel }}
+    name: PHP ${{ matrix.php }}
 
     steps:
     - name: Checkout code
@@ -28,16 +27,33 @@ jobs:
         extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, gd, iconv
         tools: composer:v2
 
+    - name: Get composer cache directory
+      id: composer-cache
+      run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+    - name: Cache composer dependencies
+      uses: actions/cache@v3
+      with:
+        path: ${{ steps.composer-cache.outputs.dir }}
+        key: ${{ runner.os }}-php-${{ matrix.php }}-composer-${{ hashFiles('**/composer.lock') }}
+        restore-keys: ${{ runner.os }}-php-${{ matrix.php }}-composer-
+
     - name: Install dependencies
       run: composer install --prefer-dist --no-interaction
 
     - name: Execute tests (Unit and Feature)
-      run: vendor/bin/phpunit
+      run: vendor/bin/phpunit --verbose
 
-    - name: Upload coverage reports to Codecov
-      uses: codecov/codecov-action@v3
-      with:
-        file: ./coverage.xml
-        flags: unittests
-        name: codecov-umbrella
-        fail_ci_if_error: false
+    - name: Execute tests with coverage (optional)
+      run: vendor/bin/phpunit --coverage-text --coverage-filter=src/
+      continue-on-error: true
+
+    - name: Check code style
+      run: vendor/bin/pint --test
+      continue-on-error: true
+
+    - name: Static analysis
+      run: vendor/bin/phpstan analyse src/ --level=5
+      continue-on-error: true
+
+

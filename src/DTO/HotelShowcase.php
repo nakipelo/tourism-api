@@ -1,12 +1,12 @@
 <?php
 
-namespace Nakipelo\TourismApi\DTOs;
+namespace Nakipelo\TourismApi\DTO;
 
 use JMS\Serializer\Annotation as Serializer;
 
-class HotelShowcaseDTO
+class HotelShowcase
 {
-    #[Serializer\Type('array<Nakipelo\TourismApi\DTOs\HotelDTO>')]
+    #[Serializer\Type('array<Nakipelo\TourismApi\DTO\Hotel>')]
     #[Serializer\SerializedName('data')]
     public array $data = [];
 

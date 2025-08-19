@@ -1,10 +1,10 @@
 <?php
 
-namespace Nakipelo\TourismApi\DTOs;
+namespace Nakipelo\TourismApi\DTO;
 
 use JMS\Serializer\Annotation as Serializer;
 
-class CategoryDTO
+class Category
 {
     #[Serializer\Type('int')]
     #[Serializer\SerializedName('id')]

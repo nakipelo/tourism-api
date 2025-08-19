@@ -1,22 +1,22 @@
 <?php
 
-namespace Nakipelo\TourismApi\DTOs;
+namespace Nakipelo\TourismApi\DTO;
 
 use JMS\Serializer\Annotation as Serializer;
 
-class HotelDTO
+class Hotel
 {
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('id')]
     public string $id = '';
 
-    #[Serializer\Type('Nakipelo\TourismApi\DTOs\StatusDTO')]
+    #[Serializer\Type('Nakipelo\TourismApi\DTO\Status')]
     #[Serializer\SerializedName('status')]
-    public ?StatusDTO $status = null;
+    public ?Status $status = null;
 
-    #[Serializer\Type('Nakipelo\TourismApi\DTOs\RegionDTO')]
+    #[Serializer\Type('Nakipelo\TourismApi\DTO\Region')]
     #[Serializer\SerializedName('region')]
-    public ?RegionDTO $region = null;
+    public ?Region $region = null;
 
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('activationDateTime')]
@@ -38,9 +38,9 @@ class HotelDTO
     #[Serializer\SerializedName('photoId')]
     public ?string $photoId = null;
 
-    #[Serializer\Type('Nakipelo\TourismApi\DTOs\CategoryDTO')]
+    #[Serializer\Type('Nakipelo\TourismApi\DTO\Category')]
     #[Serializer\SerializedName('category')]
-    public ?CategoryDTO $category = null;
+    public ?Category $category = null;
 
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('registerRecord')]
@@ -50,7 +50,7 @@ class HotelDTO
     #[Serializer\SerializedName('registerRecordDate')]
     public ?string $registerRecordDate = null;
 
-    #[Serializer\Type('array<Nakipelo\TourismApi\DTOs\AddressDTO>')]
+    #[Serializer\Type('array<Nakipelo\TourismApi\DTO\Address>')]
     #[Serializer\SerializedName('addressList')]
     public array $addressList = [];
 
@@ -74,13 +74,13 @@ class HotelDTO
     #[Serializer\SerializedName('ownerInn')]
     public ?string $ownerInn = null;
 
-    #[Serializer\Type('Nakipelo\TourismApi\DTOs\ServiceListDTO')]
+    #[Serializer\Type('Nakipelo\TourismApi\DTO\ServiceList')]
     #[Serializer\SerializedName('serviceList')]
-    public ?ServiceListDTO $serviceList = null;
+    public ?ServiceList $serviceList = null;
 
-    #[Serializer\Type('Nakipelo\TourismApi\DTOs\HotelTypeDTO')]
+    #[Serializer\Type('Nakipelo\TourismApi\DTO\HotelType')]
     #[Serializer\SerializedName('hotelType')]
-    public ?HotelTypeDTO $hotelType = null;
+    public ?HotelType $hotelType = null;
 
     #[Serializer\Type('bool')]
     #[Serializer\SerializedName('isClassificationAvailable')]

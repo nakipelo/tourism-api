@@ -3,7 +3,6 @@
 namespace Nakipelo\TourismApi;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Routing\Router;
 
 class TourismApiServiceProvider extends ServiceProvider
 {

@@ -2,12 +2,12 @@
 
 namespace Nakipelo\TourismApi\Tests;
 
-use Orchestra\Testbench\TestCase as Orchestra;
 use Nakipelo\TourismApi\TourismApiServiceProvider;
+use Orchestra\Testbench\TestCase as Orchestra;
 
 /**
  * Базовый класс для тестирования пакета Tourism API
- * 
+ *
  * Использует Orchestra Testbench для создания минимального Laravel окружения
  * без необходимости установки пакета в реальное приложение
  */
@@ -58,7 +58,7 @@ abstract class TestCase extends Orchestra
      */
     protected function getBasePath(): string
     {
-        return __DIR__ . '/../vendor/orchestra/testbench-core/laravel';
+        return __DIR__.'/../vendor/orchestra/testbench-core/laravel';
     }
 
     /**
@@ -67,10 +67,10 @@ abstract class TestCase extends Orchestra
     public function createApplication()
     {
         $app = parent::createApplication();
-        
+
         // Дополнительная настройка для тестов
         $app->make('Illuminate\Contracts\Console\Kernel')->bootstrap();
-        
+
         return $app;
     }
 

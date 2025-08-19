@@ -28,6 +28,7 @@
     "require-dev": {
         "laravel/pint": "^1.24",
         "orchestra/testbench": "^10.4",
+        "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5.3"
     },
     "autoload": {
@@ -51,7 +52,9 @@
         "test": "phpunit",
         "test-coverage": "phpunit --coverage-html coverage",
         "pint": "vendor/bin/pint",
-        "pint-fix": "vendor/bin/pint --test"
+        "pint-fix": "vendor/bin/pint --test",
+        "phpstan": "vendor/bin/phpstan analyse src/ --level=5",
+        "analyse": "vendor/bin/phpstan analyse src/ --level=5"
     },
     "config": {
         "sort-packages": true

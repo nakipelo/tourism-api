@@ -1,14 +1,14 @@
 <?php
 
-namespace Nakipelo\TourismApi\DTOs;
+namespace Nakipelo\TourismApi\DTO;
 
 use JMS\Serializer\Annotation as Serializer;
 
-class AddressDTO
+class HotelType
 {
-    #[Serializer\Type('string')]
+    #[Serializer\Type('int')]
     #[Serializer\SerializedName('id')]
-    public ?string $id = null;
+    public int $id = 0;
 
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('name')]
