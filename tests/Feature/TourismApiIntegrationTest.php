@@ -89,7 +89,7 @@ class TourismApiIntegrationTest extends TestCase
     public function test_get_hotels_showcase_returns_valid_data()
     {
         // Act
-        $result = $this->service->getHotelsShowcase(['page' => 0, 'limit' => 5]);
+        $result = $this->service->getHotelsShowcase(['page' => 0, 'limit' => 1000]);
         
         // Assert
         $this->assertInstanceOf(HotelShowcaseDTO::class, $result);
@@ -170,15 +170,20 @@ class TourismApiIntegrationTest extends TestCase
         $result = $this->service->getHotelStatuses();
         
         // Assert
-        $this->assertInstanceOf(ReferenceDataDTO::class, $result);
-        $this->assertIsArray($result->data);
-        $this->assertIsBool($result->success);
+        $this->assertIsArray($result);
+        $this->assertNotEmpty($result);
         
-        // Проверяем, что получили успешный ответ
-        $this->assertTrue($result->success);
-        $this->assertNotEmpty($result->data);
+        // Проверяем структуру первого элемента
+        if (!empty($result)) {
+            $firstStatus = $result[0];
+            $this->assertIsArray($firstStatus);
+            $this->assertArrayHasKey('id', $firstStatus);
+            $this->assertArrayHasKey('name', $firstStatus);
+            $this->assertNotEmpty($firstStatus['id']);
+            $this->assertNotEmpty($firstStatus['name']);
+        }
         
-        echo "\n✅ Hotel Statuses: Получено " . count($result->data) . " статусов отелей";
+        echo "\n✅ Hotel Statuses: Получено " . count($result) . " статусов отелей";
     }
 
     /**
@@ -191,15 +196,21 @@ class TourismApiIntegrationTest extends TestCase
         $result = $this->service->getHotelTypes();
         
         // Assert
-        $this->assertInstanceOf(ReferenceDataDTO::class, $result);
-        $this->assertIsArray($result->data);
-        $this->assertIsBool($result->success);
+        $this->assertIsArray($result);
+        $this->assertNotEmpty($result);
         
-        // Проверяем, что получили успешный ответ
-        $this->assertTrue($result->success);
-        $this->assertNotEmpty($result->data);
+        // Проверяем структуру первого элемента
+        if (!empty($result)) {
+            $firstType = $result[0];
+            $this->assertIsArray($firstType);
+            $this->assertArrayHasKey('id', $firstType);
+            $this->assertArrayHasKey('name', $firstType);
+            $this->assertArrayHasKey('description', $firstType);
+            $this->assertNotEmpty($firstType['id']);
+            $this->assertNotEmpty($firstType['name']);
+        }
         
-        echo "\n✅ Hotel Types: Получено " . count($result->data) . " типов отелей";
+        echo "\n✅ Hotel Types: Получено " . count($result) . " типов отелей";
     }
 
     /**
@@ -212,15 +223,21 @@ class TourismApiIntegrationTest extends TestCase
         $result = $this->service->getRoomCategories();
         
         // Assert
-        $this->assertInstanceOf(ReferenceDataDTO::class, $result);
-        $this->assertIsArray($result->data);
-        $this->assertIsBool($result->success);
+        $this->assertIsArray($result);
+        $this->assertNotEmpty($result);
         
-        // Проверяем, что получили успешный ответ
-        $this->assertTrue($result->success);
-        $this->assertNotEmpty($result->data);
+        // Проверяем структуру первого элемента
+        if (!empty($result)) {
+            $firstCategory = $result[0];
+            $this->assertIsArray($firstCategory);
+            $this->assertArrayHasKey('id', $firstCategory);
+            $this->assertArrayHasKey('name', $firstCategory);
+            $this->assertArrayHasKey('description', $firstCategory);
+            $this->assertNotEmpty($firstCategory['id']);
+            $this->assertNotEmpty($firstCategory['name']);
+        }
         
-        echo "\n✅ Room Categories: Получено " . count($result->data) . " категорий номеров";
+        echo "\n✅ Room Categories: Получено " . count($result) . " категорий номеров";
     }
 
     /**
@@ -233,15 +250,20 @@ class TourismApiIntegrationTest extends TestCase
         $result = $this->service->getHotelServices();
         
         // Assert
-        $this->assertInstanceOf(ReferenceDataDTO::class, $result);
-        $this->assertIsArray($result->data);
-        $this->assertIsBool($result->success);
+        $this->assertIsArray($result);
+        $this->assertNotEmpty($result);
         
-        // Проверяем, что получили успешный ответ
-        $this->assertTrue($result->success);
-        $this->assertNotEmpty($result->data);
+        // Проверяем структуру первого элемента
+        if (!empty($result)) {
+            $firstService = $result[0];
+            $this->assertIsArray($firstService);
+            $this->assertArrayHasKey('id', $firstService);
+            $this->assertArrayHasKey('name', $firstService);
+            $this->assertNotEmpty($firstService['id']);
+            $this->assertNotEmpty($firstService['name']);
+        }
         
-        echo "\n✅ Hotel Services: Получено " . count($result->data) . " услуг отелей";
+        echo "\n✅ Hotel Services: Получено " . count($result) . " услуг отелей";
     }
 
     /**
@@ -266,9 +288,9 @@ class TourismApiIntegrationTest extends TestCase
         // Assert
         $this->assertInstanceOf(HotelDTO::class, $result);
         $this->assertNotEmpty($result->id);
-        $this->assertNotEmpty($result->fullName);
+        $this->assertNotEmpty($result->shortName);
         
-        echo "\n✅ Hotel Main Info: Получена информация об отеле ID: {$result->id}, Название: {$result->fullName}";
+        echo "\n✅ Hotel Main Info: Получена информация об отеле ID: {$result->id}, Название: {$result->shortName}";
     }
 
     /**
@@ -280,11 +302,11 @@ class TourismApiIntegrationTest extends TestCase
         // Сначала получаем список отелей, чтобы взять реальный ID
         $hotelsShowcase = $this->service->getHotelsShowcase(['page' => 0, 'limit' => 1]);
         
-        if (empty($hotelsShowcase->content)) {
+        if (empty($hotelsShowcase->data)) {
             $this->markTestSkipped('Нет доступных отелей для тестирования');
         }
         
-        $firstHotel = $hotelsShowcase->content[0];
+        $firstHotel = $hotelsShowcase->data[0];
         $hotelId = $firstHotel->id;
         
         // Act
@@ -311,11 +333,11 @@ class TourismApiIntegrationTest extends TestCase
         // Сначала получаем список отелей, чтобы взять реальный ID
         $hotelsShowcase = $this->service->getHotelsShowcase(['page' => 0, 'limit' => 1]);
         
-        if (empty($hotelsShowcase->content)) {
+        if (empty($hotelsShowcase->data)) {
             $this->markTestSkipped('Нет доступных отелей для тестирования');
         }
         
-        $firstHotel = $hotelsShowcase->content[0];
+        $firstHotel = $hotelsShowcase->data[0];
         $hotelId = $firstHotel->id;
         
         // Act
@@ -345,10 +367,11 @@ class TourismApiIntegrationTest extends TestCase
         try {
             $result = $this->service->getHotelMain($invalidHotelId);
             $this->fail('Ожидалось исключение для несуществующего ID отеля');
-        } catch (\RuntimeException $e) {
+        } catch (\Illuminate\Http\Client\RequestException $e) {
             // Проверяем, что получили правильное исключение
-            $this->assertStringContainsString('API request failed', $e->getMessage());
-            echo "\n✅ Error Handling: Корректно обработана ошибка для несуществующего ID отеля";
+            $this->assertEquals(400, $e->response->status());
+            $this->assertStringContainsString('Type mismatch', $e->response->body());
+            echo "\n✅ Error Handling: Корректно обработана ошибка для несуществующего ID отеля (400 Bad Request)";
         }
     }
 

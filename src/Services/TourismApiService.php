@@ -82,37 +82,49 @@ class TourismApiService
     /**
      * Get hotel statuses reference data
      */
-    public function getHotelStatuses(): ReferenceDataDTO
+    public function getHotelStatuses(): array
     {
         $response = $this->makeRequest('hotel_statuses');
-        return $this->deserializeResponse($response, ReferenceDataDTO::class);
+        if ($response->successful()) {
+            return $response->json();
+        }
+        throw new \RuntimeException('API request failed: ' . $response->body());
     }
 
     /**
      * Get hotel types reference data
      */
-    public function getHotelTypes(): ReferenceDataDTO
+    public function getHotelTypes(): array
     {
         $response = $this->makeRequest('hotel_types');
-        return $this->deserializeResponse($response, ReferenceDataDTO::class);
+        if ($response->successful()) {
+            return $response->json();
+        }
+        throw new \RuntimeException('API request failed: ' . $response->body());
     }
 
     /**
      * Get room categories reference data
      */
-    public function getRoomCategories(): ReferenceDataDTO
+    public function getRoomCategories(): array
     {
         $response = $this->makeRequest('room_categories');
-        return $this->deserializeResponse($response, ReferenceDataDTO::class);
+        if ($response->successful()) {
+            return $response->json();
+        }
+        throw new \RuntimeException('API request failed: ' . $response->body());
     }
 
     /**
      * Get hotel services reference data
      */
-    public function getHotelServices(): ReferenceDataDTO
+    public function getHotelServices(): array
     {
         $response = $this->makeRequest('hotel_services');
-        return $this->deserializeResponse($response, ReferenceDataDTO::class);
+        if ($response->successful()) {
+            return $response->json();
+        }
+        throw new \RuntimeException('API request failed: ' . $response->body());
     }
 
     /**

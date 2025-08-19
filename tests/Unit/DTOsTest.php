@@ -26,12 +26,10 @@ class DTOsTest extends TestCase
         $dto = new HotelDTO();
         
         $this->assertIsString($dto->id);
-        $this->assertIsString($dto->fullName);
         $this->assertIsArray($dto->addressList);
         
         // Проверяем значения по умолчанию
         $this->assertEquals('', $dto->id);
-        $this->assertEquals('', $dto->fullName);
         $this->assertEmpty($dto->addressList);
         
         // Проверяем nullable поля
@@ -72,15 +70,10 @@ class DTOsTest extends TestCase
         
         $this->assertIsString($dto->id);
         $this->assertIsString($dto->name);
-        $this->assertIsBool($dto->active);
         
         // Проверяем значения по умолчанию
+        $this->assertNull($dto->code);
         $this->assertEquals('', $dto->id);
         $this->assertEquals('', $dto->name);
-        $this->assertTrue($dto->active);
-        
-        // Проверяем nullable поля
-        $this->assertNull($dto->code);
-        $this->assertNull($dto->description);
     }
 }

@@ -72,7 +72,7 @@ class TourismApiServiceTest extends TestCase
         $this->assertEquals(HotelDTO::class, $getHotelMainMethod->getReturnType()->getName());
         
         $getRegionsMethod = $reflection->getMethod('getRegions');
-        $this->assertEquals(ReferenceDataDTO::class, $getRegionsMethod->getReturnType()->getName());
+        $this->assertEquals('array', $getRegionsMethod->getReturnType()->getName());
         
         $getHotelAdditionalInfoMethod = $reflection->getMethod('getHotelAdditionalInfo');
         $this->assertEquals('array', $getHotelAdditionalInfoMethod->getReturnType()->getName());

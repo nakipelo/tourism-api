@@ -28,7 +28,11 @@ class HotelDTO
 
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('fullName')]
-    public string $fullName = '';
+    public ?string $fullName = null;
+
+    #[Serializer\Type('string')]
+    #[Serializer\SerializedName('shortName')]
+    public ?string $shortName = null;
 
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('photoId')]

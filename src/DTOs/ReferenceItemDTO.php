@@ -8,11 +8,11 @@ class ReferenceItemDTO
 {
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('code')]
-    public string $code = '';
+    public ?string $code = null;
 
-    #[Serializer\Type('int')]
+    #[Serializer\Type('string')]
     #[Serializer\SerializedName('id')]
-    public int $id = 0;
+    public string $id = '';
 
     #[Serializer\Type('string')]
     #[Serializer\SerializedName('name')]
