@@ -3,7 +3,6 @@
 namespace Nakipelo\TourismApi\Services;
 
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Http\Client\Response;
 use JMS\Serializer\SerializerInterface;
 use Nakipelo\TourismApi\DTOs\HotelShowcaseDTO;
@@ -34,12 +33,8 @@ class TourismApiService
      */
     public function getHotelsShowcase(array $params = []): HotelShowcaseDTO
     {
-        $cacheKey = 'tourism_api_hotels_showcase_' . md5(serialize($params));
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () use ($params) {
-            $response = $this->makeRequest('hotels_showcase', $params);
-            return $this->deserializeResponse($response, HotelShowcaseDTO::class);
-        });
+        $response = $this->makeRequest('hotels_showcase', $params);
+        return $this->deserializeResponse($response, HotelShowcaseDTO::class);
     }
 
     /**
@@ -47,13 +42,9 @@ class TourismApiService
      */
     public function getHotelMain(string $hotelId): HotelDTO
     {
-        $cacheKey = 'tourism_api_hotel_main_' . $hotelId;
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () use ($hotelId) {
-            $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_main']);
-            $response = $this->makeDirectRequest($endpoint);
-            return $this->deserializeResponse($response, HotelDTO::class);
-        });
+        $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_main']);
+        $response = $this->makeDirectRequest($endpoint);
+        return $this->deserializeResponse($response, HotelDTO::class);
     }
 
     /**
@@ -61,13 +52,9 @@ class TourismApiService
      */
     public function getHotelAdditionalInfo(string $hotelId): array
     {
-        $cacheKey = 'tourism_api_hotel_additional_' . $hotelId;
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () use ($hotelId) {
-            $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_additional_info']);
-            $response = $this->makeDirectRequest($endpoint);
-            return $this->parseResponse($response);
-        });
+        $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_additional_info']);
+        $response = $this->makeDirectRequest($endpoint);
+        return $this->parseResponse($response);
     }
 
     /**
@@ -75,13 +62,9 @@ class TourismApiService
      */
     public function getHotelDrawer(string $hotelId): array
     {
-        $cacheKey = 'tourism_api_hotel_drawer_' . $hotelId;
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () use ($hotelId) {
-            $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_drawer']);
-            $response = $this->makeDirectRequest($endpoint);
-            return $this->parseResponse($response);
-        });
+        $endpoint = str_replace('{id}', $hotelId, $this->config['endpoints']['hotel_drawer']);
+        $response = $this->makeDirectRequest($endpoint);
+        return $this->parseResponse($response);
     }
 
     /**
@@ -89,12 +72,8 @@ class TourismApiService
      */
     public function getRegions(): ReferenceDataDTO
     {
-        $cacheKey = 'tourism_api_regions';
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () {
-            $response = $this->makeRequest('regions');
-            return $this->deserializeResponse($response, ReferenceDataDTO::class);
-        });
+        $response = $this->makeRequest('regions');
+        return $this->deserializeResponse($response, ReferenceDataDTO::class);
     }
 
     /**
@@ -102,12 +81,8 @@ class TourismApiService
      */
     public function getHotelStatuses(): ReferenceDataDTO
     {
-        $cacheKey = 'tourism_api_hotel_statuses';
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () {
-            $response = $this->makeRequest('hotel_statuses');
-            return $this->deserializeResponse($response, ReferenceDataDTO::class);
-        });
+        $response = $this->makeRequest('hotel_statuses');
+        return $this->deserializeResponse($response, ReferenceDataDTO::class);
     }
 
     /**
@@ -115,12 +90,8 @@ class TourismApiService
      */
     public function getHotelTypes(): ReferenceDataDTO
     {
-        $cacheKey = 'tourism_api_hotel_types';
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () {
-            $response = $this->makeRequest('hotel_types');
-            return $this->deserializeResponse($response, ReferenceDataDTO::class);
-        });
+        $response = $this->makeRequest('hotel_types');
+        return $this->deserializeResponse($response, ReferenceDataDTO::class);
     }
 
     /**
@@ -128,12 +99,8 @@ class TourismApiService
      */
     public function getRoomCategories(): ReferenceDataDTO
     {
-        $cacheKey = 'tourism_api_room_categories';
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () {
-            $response = $this->makeRequest('room_categories');
-            return $this->deserializeResponse($response, ReferenceDataDTO::class);
-        });
+        $response = $this->makeRequest('room_categories');
+        return $this->deserializeResponse($response, ReferenceDataDTO::class);
     }
 
     /**
@@ -141,12 +108,8 @@ class TourismApiService
      */
     public function getHotelServices(): ReferenceDataDTO
     {
-        $cacheKey = 'tourism_api_hotel_services';
-        
-        return Cache::remember($cacheKey, $this->config['cache_ttl'], function () {
-            $response = $this->makeRequest('hotel_services');
-            return $this->deserializeResponse($response, ReferenceDataDTO::class);
-        });
+        $response = $this->makeRequest('hotel_services');
+        return $this->deserializeResponse($response, ReferenceDataDTO::class);
     }
 
     /**
@@ -222,20 +185,5 @@ class TourismApiService
         ];
     }
 
-    /**
-     * Clear cache for specific endpoint
-     */
-    public function clearCache(string $endpoint): bool
-    {
-        $pattern = "tourism_api_{$endpoint}_*";
-        return Cache::flush();
-    }
 
-    /**
-     * Clear all API cache
-     */
-    public function clearAllCache(): bool
-    {
-        return Cache::flush();
-    }
 }

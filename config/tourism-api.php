@@ -18,7 +18,7 @@ return [
     
     'retry_attempts' => env('TOURISM_API_RETRY_ATTEMPTS', 3),
     
-    'cache_ttl' => env('TOURISM_API_CACHE_TTL', 3600),
+
     
     'user_agent' => env('TOURISM_API_USER_AGENT', 'Nakipelo-Tourism-API/1.0'),
     

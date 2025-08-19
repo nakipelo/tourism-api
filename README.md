@@ -7,7 +7,7 @@ A Laravel package for integrating with the Russian Tourism API (tourism.fsa.gov.
 - 🏨 **Hotels API** - Access hotel data from Russian Tourism API
 - 🏖️ **Resorts API** - Get resort information and details
 - 🗺️ **Destinations API** - Retrieve destination data
-- 💾 **Smart Caching** - Built-in caching with configurable TTL
+
 - 🔄 **Retry Logic** - Automatic retry on API failures
 - ⚡ **Performance** - Optimized HTTP requests with timeout handling
 - 🛡️ **Error Handling** - Comprehensive error handling and logging
@@ -52,7 +52,7 @@ return [
     'api_version' => env('TOURISM_API_VERSION', 'v1'),
     'timeout' => env('TOURISM_API_TIMEOUT', 30),
     'retry_attempts' => env('TOURISM_API_RETRY_ATTEMPTS', 3),
-    'cache_ttl' => env('TOURISM_API_CACHE_TTL', 3600),
+    
     'user_agent' => env('TOURISM_API_USER_AGENT', 'Nakipelo-Tourism-API/1.0'),
     'endpoints' => [
         'hotels' => '/ru/resorts/showcase/hotels',
@@ -103,8 +103,7 @@ $regions = app(TourismApiService::class)->getRegions();
 $hotelTypes = app(TourismApiService::class)->getHotelTypes();
 $roomCategories = app(TourismApiService::class)->getRoomCategories();
 
-// Clear cache
-app(TourismApiService::class)->clearCache('hotels_showcase');
+
 ```
 
 ## Testing
