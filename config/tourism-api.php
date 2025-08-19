@@ -18,8 +18,6 @@ return [
     
     'retry_attempts' => env('TOURISM_API_RETRY_ATTEMPTS', 3),
     
-
-    
     'user_agent' => env('TOURISM_API_USER_AGENT', 'Nakipelo-Tourism-API/1.0'),
     
     'endpoints' => [
@@ -34,8 +32,7 @@ return [
         'hotel_statuses' => '/api/v1/nsi/hotelStatus/get',
         'hotel_types' => '/api/v1/nsi/hotelTypes/get',
         'room_categories' => '/api/v1/nsi/roomCategory/get',
-        'room_categories_additional' => '/api/v1/nsi/roomCategoryAdditional/get',
-        'assessment_status_types' => '/api/v1/nsi/assessmentStatusType/get',
+
         'hotel_services' => '/api/v1/resorts/filter/services/hotelServices',
     ],
 ];
