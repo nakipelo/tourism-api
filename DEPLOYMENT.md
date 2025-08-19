@@ -21,7 +21,7 @@ git add .
 git commit -m "Initial commit: Tourism API package for Laravel 12"
 
 # Add remote origin (replace with your GitHub repository URL)
-git remote add origin https://github.com/your-username/tourism-api.git
+git remote add origin https://github.com/nakipelo/tourism-api.git
 
 # Push to GitHub
 git push -u origin main

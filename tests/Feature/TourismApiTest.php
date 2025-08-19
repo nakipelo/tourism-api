@@ -1,9 +1,12 @@
 <?php
 
-namespace YourVendor\TourismApi\Tests\Feature;
+namespace Nakipelo\TourismApi\Tests\Feature;
 
 use Orchestra\Testbench\TestCase;
-use YourVendor\TourismApi\TourismApiServiceProvider;
+use Nakipelo\TourismApi\TourismApiServiceProvider;
+use Nakipelo\TourismApi\Services\TourismApiService;
+use Nakipelo\TourismApi\DTOs\HotelShowcaseDTO;
+use Nakipelo\TourismApi\DTOs\ReferenceDataDTO;
 
 class TourismApiTest extends TestCase
 {
@@ -14,36 +17,24 @@ class TourismApiTest extends TestCase
         ];
     }
 
-    public function test_destinations_endpoint_returns_success()
+    public function test_service_can_be_resolved()
     {
-        $response = $this->get('/tourism/destinations');
-        
-        $response->assertStatus(200);
-        $response->assertJson([
-            'status' => 'success',
-            'message' => 'Destinations retrieved successfully'
-        ]);
+        $service = app(TourismApiService::class);
+        $this->assertInstanceOf(TourismApiService::class, $service);
     }
 
-    public function test_attractions_endpoint_returns_success()
+    public function test_hotel_showcase_dto_structure()
     {
-        $response = $this->get('/tourism/attractions');
-        
-        $response->assertStatus(200);
-        $response->assertJson([
-            'status' => 'success',
-            'message' => 'Attractions retrieved successfully'
-        ]);
+        $dto = new HotelShowcaseDTO();
+        $this->assertIsArray($dto->content);
+        $this->assertIsInt($dto->totalElements);
+        $this->assertIsInt($dto->totalPages);
     }
 
-    public function test_hotels_endpoint_returns_success()
+    public function test_reference_data_dto_structure()
     {
-        $response = $this->get('/tourism/hotels');
-        
-        $response->assertStatus(200);
-        $response->assertJson([
-            'status' => 'success',
-            'message' => 'Hotels retrieved successfully'
-        ]);
+        $dto = new ReferenceDataDTO();
+        $this->assertIsArray($dto->data);
+        $this->assertIsBool($dto->success);
     }
 }

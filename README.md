@@ -1,16 +1,16 @@
-# Tourism API Package for Laravel 12
+# Russian Tourism API Package for Laravel 12
 
-A comprehensive Laravel package for building tourism-related APIs with destinations, attractions, and hotels management.
+A Laravel package for integrating with the Russian Tourism API (tourism.fsa.gov.ru) to access hotels, resorts, and destinations data.
 
 ## Features
 
-- 🗺️ **Destinations Management** - Manage tourist destinations with location data
-- 🏛️ **Attractions Management** - Handle tourist attractions and points of interest
-- 🏨 **Hotels Management** - Manage hotel information and ratings
-- 🌍 **Multi-language Support** - Built-in internationalization support
-- 📍 **Geolocation** - Latitude/longitude coordinates for mapping
-- 🔒 **Rate Limiting** - Configurable API rate limiting
-- 💾 **Caching** - Built-in caching support for better performance
+- 🏨 **Hotels API** - Access hotel data from Russian Tourism API
+- 🏖️ **Resorts API** - Get resort information and details
+- 🗺️ **Destinations API** - Retrieve destination data
+- 💾 **Smart Caching** - Built-in caching with configurable TTL
+- 🔄 **Retry Logic** - Automatic retry on API failures
+- ⚡ **Performance** - Optimized HTTP requests with timeout handling
+- 🛡️ **Error Handling** - Comprehensive error handling and logging
 
 ## Requirements
 
@@ -22,14 +22,14 @@ A comprehensive Laravel package for building tourism-related APIs with destinati
 ### Via Composer
 
 ```bash
-composer require your-vendor/tourism-api
+composer require nakipelo/tourism-api
 ```
 
 ### Manual Installation
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-username/tourism-api.git
+git clone https://github.com/nakipelo/tourism-api.git
 ```
 
 2. Install dependencies:
@@ -42,57 +42,69 @@ composer install
 php artisan vendor:publish --tag=tourism-api
 ```
 
-4. Run migrations:
-```bash
-php artisan migrate
-```
-
 ## Configuration
 
 The package configuration file will be published to `config/tourism-api.php`. You can modify the following settings:
 
 ```php
 return [
+    'base_url' => env('TOURISM_API_BASE_URL', 'https://tourism.fsa.gov.ru'),
     'api_version' => env('TOURISM_API_VERSION', 'v1'),
-    'rate_limit' => env('TOURISM_API_RATE_LIMIT', 60),
+    'timeout' => env('TOURISM_API_TIMEOUT', 30),
+    'retry_attempts' => env('TOURISM_API_RETRY_ATTEMPTS', 3),
     'cache_ttl' => env('TOURISM_API_CACHE_TTL', 3600),
-    'default_locale' => env('TOURISM_API_LOCALE', 'en'),
-    'supported_locales' => ['en', 'ru', 'es', 'fr', 'de'],
-    'pagination' => [
-        'per_page' => env('TOURISM_API_PER_PAGE', 15),
-        'max_per_page' => env('TOURISM_API_MAX_PER_PAGE', 100),
+    'user_agent' => env('TOURISM_API_USER_AGENT', 'Nakipelo-Tourism-API/1.0'),
+    'endpoints' => [
+        'hotels' => '/ru/resorts/showcase/hotels',
+        'resorts' => '/ru/resorts',
+        'destinations' => '/ru/destinations',
     ],
 ];
 ```
 
 ## Usage
 
-### API Endpoints
+### API Integration
 
-The package provides the following API endpoints:
+The package integrates with the following Russian Tourism API endpoints:
 
-- `GET /tourism/destinations` - Get all destinations
-- `GET /tourism/destinations/{id}` - Get specific destination
-- `GET /tourism/attractions` - Get all attractions
-- `GET /tourism/attractions/{id}` - Get specific attraction
-- `GET /tourism/hotels` - Get all hotels
-- `GET /tourism/hotels/{id}` - Get specific hotel
+- **Hotels Showcase**: `/api/v1/resorts/hotels/showcase` - Get paginated list of hotels
+- **Hotel Main Info**: `/api/v1/resorts/hotels/{id}/main` - Get detailed hotel information
+- **Hotel Additional Info**: `/api/v1/resorts/common/{id}/additional-info` - Get additional hotel details
+- **Hotel Drawer**: `/api/v1/resorts/hotels/{id}/drawer` - Get hotel drawer information
 
-### Models
+### Reference Data
+
+- **Regions**: `/api/v1/nsi/regions/get` - Get regions list
+- **Hotel Statuses**: `/api/v1/nsi/hotelStatus/get` - Get hotel status types
+- **Hotel Types**: `/api/v1/nsi/hotelTypes/get` - Get hotel type categories
+- **Room Categories**: `/api/v1/nsi/roomCategory/get` - Get room category types
+- **Hotel Services**: `/api/v1/resorts/filter/services/hotelServices` - Get available hotel services
+
+### Service Usage
 
 ```php
-use YourVendor\TourismApi\Models\Destination;
-use YourVendor\TourismApi\Models\Attraction;
-use YourVendor\TourismApi\Models\Hotel;
+use Nakipelo\TourismApi\Services\TourismApiService;
 
-// Get all active destinations
-$destinations = Destination::where('is_active', true)->get();
+// Get hotels showcase with pagination
+$hotels = app(TourismApiService::class)->getHotelsShowcase([
+    'page' => 0,
+    'limit' => 20
+]);
 
-// Get attractions for a destination
-$attractions = $destination->attractions;
+// Get specific hotel details
+$hotel = app(TourismApiService::class)->getHotelMain('c02d00bf-c607-11ef-92da-8ba33c42ca02');
 
-// Get hotels for a destination
-$hotels = $destination->hotels;
+// Get hotel additional info
+$additionalInfo = app(TourismApiService::class)->getHotelAdditionalInfo('c02d00bf-c607-11ef-92da-8ba33c42ca02');
+
+// Get reference data
+$regions = app(TourismApiService::class)->getRegions();
+$hotelTypes = app(TourismApiService::class)->getHotelTypes();
+$roomCategories = app(TourismApiService::class)->getRoomCategories();
+
+// Clear cache
+app(TourismApiService::class)->clearCache('hotels_showcase');
 ```
 
 ## Testing
