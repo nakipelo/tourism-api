@@ -10,59 +10,75 @@ class HotelDTO
     #[Serializer\SerializedName('id')]
     public string $id = '';
 
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('name')]
-    public string $name = '';
-
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('description')]
-    public ?string $description = null;
-
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('address')]
-    public ?string $address = null;
-
-    #[Serializer\Type('int')]
-    #[Serializer\SerializedName('stars')]
-    public ?int $stars = null;
-
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('region')]
-    public ?string $region = null;
-
-    #[Serializer\Type('string')]
-    #[Serializer\SerializedName('city')]
-    public ?string $city = null;
-
-    #[Serializer\Type('string')]
+    #[Serializer\Type('Nakipelo\TourismApi\DTOs\StatusDTO')]
     #[Serializer\SerializedName('status')]
-    public ?string $status = null;
+    public ?StatusDTO $status = null;
+
+    #[Serializer\Type('Nakipelo\TourismApi\DTOs\RegionDTO')]
+    #[Serializer\SerializedName('region')]
+    public ?RegionDTO $region = null;
 
     #[Serializer\Type('string')]
-    #[Serializer\SerializedName('type')]
-    public ?string $type = null;
-
-    #[Serializer\Type('array<string>')]
-    #[Serializer\SerializedName('services')]
-    public array $services = [];
-
-    #[Serializer\Type('array<string>')]
-    #[Serializer\SerializedName('images')]
-    public array $images = [];
-
-    #[Serializer\Type('float')]
-    #[Serializer\SerializedName('rating')]
-    public ?float $rating = null;
+    #[Serializer\SerializedName('activationDateTime')]
+    public ?string $activationDateTime = null;
 
     #[Serializer\Type('string')]
-    #[Serializer\SerializedName('website')]
-    public ?string $website = null;
+    #[Serializer\SerializedName('updated')]
+    public ?string $updated = null;
 
     #[Serializer\Type('string')]
-    #[Serializer\SerializedName('phone')]
-    public ?string $phone = null;
+    #[Serializer\SerializedName('fullName')]
+    public string $fullName = '';
 
     #[Serializer\Type('string')]
-    #[Serializer\SerializedName('email')]
-    public ?string $email = null;
+    #[Serializer\SerializedName('photoId')]
+    public ?string $photoId = null;
+
+    #[Serializer\Type('Nakipelo\TourismApi\DTOs\CategoryDTO')]
+    #[Serializer\SerializedName('category')]
+    public ?CategoryDTO $category = null;
+
+    #[Serializer\Type('string')]
+    #[Serializer\SerializedName('registerRecord')]
+    public ?string $registerRecord = null;
+
+    #[Serializer\Type('string')]
+    #[Serializer\SerializedName('registerRecordDate')]
+    public ?string $registerRecordDate = null;
+
+    #[Serializer\Type('array<Nakipelo\TourismApi\DTOs\AddressDTO>')]
+    #[Serializer\SerializedName('addressList')]
+    public array $addressList = [];
+
+    #[Serializer\Type('string')]
+    #[Serializer\SerializedName('certificateBeginDate')]
+    public ?string $certificateBeginDate = null;
+
+    #[Serializer\Type('string')]
+    #[Serializer\SerializedName('certificateEndDate')]
+    public ?string $certificateEndDate = null;
+
+    #[Serializer\Type('string')]
+    #[Serializer\SerializedName('ownerOgrn')]
+    public ?string $ownerOgrn = null;
+
+    #[Serializer\Type('string')]
+    #[Serializer\SerializedName('ownerName')]
+    public ?string $ownerName = null;
+
+    #[Serializer\Type('string')]
+    #[Serializer\SerializedName('ownerInn')]
+    public ?string $ownerInn = null;
+
+    #[Serializer\Type('Nakipelo\TourismApi\DTOs\ServiceListDTO')]
+    #[Serializer\SerializedName('serviceList')]
+    public ?ServiceListDTO $serviceList = null;
+
+    #[Serializer\Type('Nakipelo\TourismApi\DTOs\HotelTypeDTO')]
+    #[Serializer\SerializedName('hotelType')]
+    public ?HotelTypeDTO $hotelType = null;
+
+    #[Serializer\Type('bool')]
+    #[Serializer\SerializedName('isClassificationAvailable')]
+    public ?bool $isClassificationAvailable = null;
 }

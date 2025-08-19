@@ -2,7 +2,7 @@
 
 namespace Nakipelo\TourismApi\Tests\Unit;
 
-use PHPUnit\Framework\TestCase;
+use Nakipelo\TourismApi\Tests\TestCase;
 
 class ConfigurationTest extends TestCase
 {

@@ -70,10 +70,13 @@ class TourismApiService
     /**
      * Get regions reference data
      */
-    public function getRegions(): ReferenceDataDTO
+    public function getRegions(): array
     {
         $response = $this->makeRequest('regions');
-        return $this->deserializeResponse($response, ReferenceDataDTO::class);
+        if ($response->successful()) {
+            return $response->json();
+        }
+        throw new \RuntimeException('API request failed: ' . $response->body());
     }
 
     /**
@@ -154,9 +157,9 @@ class TourismApiService
     protected function deserializeResponse(Response $response, string $dtoClass)
     {
         if ($response->successful()) {
-            $data = $response->json();
+            $data = $response->body();
             return $this->serializer->deserialize(
-                json_encode($data),
+                $data,
                 $dtoClass,
                 'json'
             );

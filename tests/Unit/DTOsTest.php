@@ -2,7 +2,7 @@
 
 namespace Nakipelo\TourismApi\Tests\Unit;
 
-use PHPUnit\Framework\TestCase;
+use Nakipelo\TourismApi\Tests\TestCase;
 use Nakipelo\TourismApi\DTOs\HotelShowcaseDTO;
 use Nakipelo\TourismApi\DTOs\HotelDTO;
 use Nakipelo\TourismApi\DTOs\ReferenceDataDTO;
@@ -13,23 +13,12 @@ class DTOsTest extends TestCase
     {
         $dto = new HotelShowcaseDTO();
         
-        $this->assertIsArray($dto->content);
-        $this->assertIsInt($dto->totalElements);
-        $this->assertIsInt($dto->totalPages);
-        $this->assertIsInt($dto->size);
-        $this->assertIsInt($dto->number);
-        $this->assertIsBool($dto->first);
-        $this->assertIsBool($dto->last);
-        $this->assertIsBool($dto->empty);
+        $this->assertIsArray($dto->data);
+        $this->assertIsInt($dto->total);
         
         // Проверяем значения по умолчанию
-        $this->assertEquals(0, $dto->totalElements);
-        $this->assertEquals(0, $dto->totalPages);
-        $this->assertEquals(0, $dto->size);
-        $this->assertEquals(0, $dto->number);
-        $this->assertFalse($dto->first);
-        $this->assertFalse($dto->last);
-        $this->assertFalse($dto->empty);
+        $this->assertEquals(0, $dto->total);
+        $this->assertEmpty($dto->data);
     }
 
     public function test_hotel_dto_structure()
@@ -37,28 +26,31 @@ class DTOsTest extends TestCase
         $dto = new HotelDTO();
         
         $this->assertIsString($dto->id);
-        $this->assertIsString($dto->name);
-        $this->assertIsArray($dto->services);
-        $this->assertIsArray($dto->images);
+        $this->assertIsString($dto->fullName);
+        $this->assertIsArray($dto->addressList);
         
         // Проверяем значения по умолчанию
         $this->assertEquals('', $dto->id);
-        $this->assertEquals('', $dto->name);
-        $this->assertEmpty($dto->services);
-        $this->assertEmpty($dto->images);
+        $this->assertEquals('', $dto->fullName);
+        $this->assertEmpty($dto->addressList);
         
         // Проверяем nullable поля
-        $this->assertNull($dto->description);
-        $this->assertNull($dto->address);
-        $this->assertNull($dto->stars);
-        $this->assertNull($dto->region);
-        $this->assertNull($dto->city);
         $this->assertNull($dto->status);
-        $this->assertNull($dto->type);
-        $this->assertNull($dto->rating);
-        $this->assertNull($dto->website);
-        $this->assertNull($dto->phone);
-        $this->assertNull($dto->email);
+        $this->assertNull($dto->region);
+        $this->assertNull($dto->category);
+        $this->assertNull($dto->hotelType);
+        $this->assertNull($dto->serviceList);
+        $this->assertNull($dto->photoId);
+        $this->assertNull($dto->activationDateTime);
+        $this->assertNull($dto->updated);
+        $this->assertNull($dto->registerRecord);
+        $this->assertNull($dto->registerRecordDate);
+        $this->assertNull($dto->certificateBeginDate);
+        $this->assertNull($dto->certificateEndDate);
+        $this->assertNull($dto->ownerOgrn);
+        $this->assertNull($dto->ownerName);
+        $this->assertNull($dto->ownerInn);
+        $this->assertNull($dto->isClassificationAvailable);
     }
 
     public function test_reference_data_dto_structure()

@@ -40,8 +40,8 @@ class TourismApiIntegrationTest extends TestCase
         // Создаем настоящий JMS Serializer
         $this->serializer = SerializerBuilder::create()->build();
         
-        // Загружаем конфигурацию из файла
-        $this->config = require __DIR__ . '/../../config/tourism-api.php';
+        // Получаем конфигурацию из Laravel контейнера
+        $this->config = config('tourism-api');
         
         // Создаем сервис с реальной конфигурацией
         $this->service = $this->createServiceWithRealConfig();
@@ -93,25 +93,19 @@ class TourismApiIntegrationTest extends TestCase
         
         // Assert
         $this->assertInstanceOf(HotelShowcaseDTO::class, $result);
-        $this->assertIsArray($result->content);
-        $this->assertIsInt($result->totalElements);
-        $this->assertIsInt($result->totalPages);
-        $this->assertIsInt($result->size);
-        $this->assertIsInt($result->number);
-        $this->assertIsBool($result->first);
-        $this->assertIsBool($result->last);
-        $this->assertIsBool($result->empty);
+        $this->assertIsArray($result->data);
+        $this->assertIsInt($result->total);
         
         // Проверяем, что получили данные
-        $this->assertGreaterThanOrEqual(0, $result->totalElements);
+        $this->assertGreaterThanOrEqual(0, $result->total);
         
         // Если есть отели, проверяем структуру первого
-        if (!empty($result->content)) {
-            $firstHotel = $result->content[0];
+        if (!empty($result->data)) {
+            $firstHotel = $result->data[0];
             $this->assertInstanceOf(\Nakipelo\TourismApi\DTOs\HotelDTO::class, $firstHotel);
         }
         
-        echo "\n✅ Hotels Showcase: Получено {$result->totalElements} отелей, страница {$result->number}/{$result->totalPages}";
+        echo "\n✅ Hotels Showcase: Получено {$result->total} отелей";
     }
 
     /**
@@ -128,17 +122,15 @@ class TourismApiIntegrationTest extends TestCase
         $this->assertInstanceOf(HotelShowcaseDTO::class, $firstPage);
         $this->assertInstanceOf(HotelShowcaseDTO::class, $secondPage);
         
-        // Проверяем, что пагинация работает
-        $this->assertEquals(0, $firstPage->number);
-        $this->assertEquals(1, $secondPage->number);
-        $this->assertEquals(3, $firstPage->size);
-        $this->assertEquals(3, $secondPage->size);
+        // Проверяем, что получили данные
+        $this->assertGreaterThanOrEqual(0, $firstPage->total);
+        $this->assertGreaterThanOrEqual(0, $secondPage->total);
         
-        // Первая страница должна быть помечена как первая
-        $this->assertTrue($firstPage->first);
-        $this->assertFalse($secondPage->first);
+        // Проверяем, что получили отели
+        $this->assertNotEmpty($firstPage->data);
+        $this->assertNotEmpty($secondPage->data);
         
-        echo "\n✅ Pagination: Страница 1 - {$firstPage->size} отелей, Страница 2 - {$secondPage->size} отелей";
+        echo "\n✅ Pagination: Страница 1 - " . count($firstPage->data) . " отелей, Страница 2 - " . count($secondPage->data) . " отелей";
     }
 
     /**
@@ -151,23 +143,21 @@ class TourismApiIntegrationTest extends TestCase
         $result = $this->service->getRegions();
         
         // Assert
-        $this->assertInstanceOf(ReferenceDataDTO::class, $result);
-        $this->assertIsArray($result->data);
-        $this->assertIsBool($result->success);
-        
-        // Проверяем, что получили успешный ответ
-        $this->assertTrue($result->success);
-        $this->assertNotEmpty($result->data);
+        $this->assertIsArray($result);
+        $this->assertNotEmpty($result);
         
         // Проверяем структуру первого элемента
-        if (!empty($result->data)) {
-            $firstRegion = $result->data[0];
-            $this->assertInstanceOf(\Nakipelo\TourismApi\DTOs\ReferenceItemDTO::class, $firstRegion);
-            $this->assertNotEmpty($firstRegion->id);
-            $this->assertNotEmpty($firstRegion->name);
+        if (!empty($result)) {
+            $firstRegion = $result[0];
+            $this->assertIsArray($firstRegion);
+            $this->assertArrayHasKey('code', $firstRegion);
+            $this->assertArrayHasKey('id', $firstRegion);
+            $this->assertArrayHasKey('name', $firstRegion);
+            $this->assertNotEmpty($firstRegion['id']);
+            $this->assertNotEmpty($firstRegion['name']);
         }
         
-        echo "\n✅ Regions: Получено " . count($result->data) . " регионов";
+        echo "\n✅ Regions: Получено " . count($result) . " регионов";
     }
 
     /**
@@ -263,11 +253,11 @@ class TourismApiIntegrationTest extends TestCase
         // Сначала получаем список отелей, чтобы взять реальный ID
         $hotelsShowcase = $this->service->getHotelsShowcase(['page' => 0, 'limit' => 1]);
         
-        if (empty($hotelsShowcase->content)) {
+        if (empty($hotelsShowcase->data)) {
             $this->markTestSkipped('Нет доступных отелей для тестирования');
         }
         
-        $firstHotel = $hotelsShowcase->content[0];
+        $firstHotel = $hotelsShowcase->data[0];
         $hotelId = $firstHotel->id;
         
         // Act
@@ -276,9 +266,9 @@ class TourismApiIntegrationTest extends TestCase
         // Assert
         $this->assertInstanceOf(HotelDTO::class, $result);
         $this->assertNotEmpty($result->id);
-        $this->assertNotEmpty($result->name);
+        $this->assertNotEmpty($result->fullName);
         
-        echo "\n✅ Hotel Main Info: Получена информация об отеле ID: {$result->id}, Название: {$result->name}";
+        echo "\n✅ Hotel Main Info: Получена информация об отеле ID: {$result->id}, Название: {$result->fullName}";
     }
 
     /**
@@ -357,7 +347,7 @@ class TourismApiIntegrationTest extends TestCase
             $this->fail('Ожидалось исключение для несуществующего ID отеля');
         } catch (\RuntimeException $e) {
             // Проверяем, что получили правильное исключение
-            $this->assertStringContains('API request failed', $e->getMessage());
+            $this->assertStringContainsString('API request failed', $e->getMessage());
             echo "\n✅ Error Handling: Корректно обработана ошибка для несуществующего ID отеля";
         }
     }

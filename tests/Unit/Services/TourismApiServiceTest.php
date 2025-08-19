@@ -2,7 +2,7 @@
 
 namespace Nakipelo\TourismApi\Tests\Unit\Services;
 
-use PHPUnit\Framework\TestCase;
+use Nakipelo\TourismApi\Tests\TestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use Nakipelo\TourismApi\Services\TourismApiService;
 use Nakipelo\TourismApi\DTOs\HotelShowcaseDTO;
